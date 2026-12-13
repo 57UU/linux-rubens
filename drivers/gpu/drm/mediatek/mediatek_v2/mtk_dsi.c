@@ -2755,6 +2755,8 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi,
 			mtk_dsi_post_cmd(dsi, crtc);
 		} else
 			DDPINFO("dsi is initialized\n");
+		if (dsi->panel && !dsi->panel->enabled && !new_doze_state)
+			drm_panel_enable(dsi->panel);
 		return;
 	}
 
