@@ -1641,6 +1641,13 @@
 			};
 		};
 
+		imps: clock-controller@11d07000 {
+			compatible = "mediatek,mt6895-imp_iic_wrap_s", "syscon";
+			reg = <0x11d07000 0x1000>;
+			#clock-cells = <1>;
+			status = "disabled";
+		};
+
 		/*
 		 * i2c7 (I2C wrap S). Hosts the TI bq28z610 fuel gauge (capacity),
 		 * the LN8000 fast-charge pumps and sc8561. GPIO29=SCL7,
